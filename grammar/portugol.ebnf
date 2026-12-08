@@ -9,3 +9,59 @@ declaracao = identificador, {",", identificador}, ":", tipo;
 identificador = ("_" | letra), {letra | digito | "_"};
 
 digito = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9";
+
+letra = "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j" | "k" | "l" | "m" | "n"| "o" | "p" | "q" | "r" 
+| "s" | "t" | "u"| "v" | "w" | "x" | "y" | "z" | "A" | "B" | "C" | "D" | "E" | "F" | "G"  | "H" | "I" | "J" | "K" 
+| "L" | "M" | "N" | "O" | "P" | "Q" | "R" | "S" | "T" | "U" | "V" | "W" | "X" | "Y" | "Z";
+
+
+literal_inteiro = digito , {digito};
+literal_real = literal_inteiro, ".", literal_inteiro;
+literal_logico = "verdadeiro" | "falso";
+
+caractere = ? qualquer caractere Unicode ?;
+
+quebra_linha = ? LF ou CR ?;
+
+caractere_textual = caractere - ('"' | quebra_linha);
+
+literal_textual = '"', {caractere_textual}, '"';
+
+comando = leitura | escrita | atribuicao | condicional | repeticao;
+
+leitura = "leia", "(", identificador, ")"; 
+escrita = "escreva", "(", expressao, ")";
+atribuicao = identificador, ("=" | "<-"), expressao;
+condicional = "se", "(", expressao, ")", "entao", {comando}, ["senao", {comando}], "fimse";
+repeticao = "enquanto", "(", expressao, ")", "faca", {comando}, "fimenquanto";
+
+expressao = disjuncao;
+
+disjuncao = conjuncao, {"ou", conjuncao};
+
+conjuncao = negacao, {"e", negacao};
+
+negacao = "nao", negacao | igualdade;
+
+igualdade = relacional, {("==" | "!="), relacional};
+
+relacional = aditiva, {(">" | "<" | ">=" | "<="), aditiva};
+
+aditiva = multiplicativa, {("+" | "-"), multiplicativa};
+
+multiplicativa = unaria, {("*" | "/"), unaria};
+
+unaria = "-", unaria | primaria;
+
+primaria = identificador
+         | literal_inteiro
+         | literal_real
+         | literal_logico
+         | literal_textual
+         | "(", expressao, ")";
+
+espaco_branco = ? espaço, tabulação, LF ou CR ?;
+
+caractere_comentario = caractere - quebra_linha;
+
+comentario = "//", {caractere_comentario};
