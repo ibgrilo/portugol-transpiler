@@ -18,3 +18,5 @@ print(python_source)  # Exibe o código gerado.
 `src.semantic` oferece `SemanticAnalyzer`, `SymbolTable` e `SemanticError`. O gerador executa a análise semântica antes de produzir código e interrompe a tradução se encontrar identificadores não declarados ou duplicados, incompatibilidade de tipos ou expressões inválidas. O escopo atual é global por algoritmo.
 
 O estudo de caso, os trechos de saída e a comparação entre entradas válidas e inválidas estão em [`docs/secao4.md`](docs/secao4.md).
+ppppp
+
