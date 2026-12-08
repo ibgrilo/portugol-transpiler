@@ -1,0 +1,11 @@
+programa = "algoritmo", literal_textual, [declaracoes], "inicio", { comando }, "fimalgoritmo";
+
+declaracoes = "var", declaracao, {declaracao};
+
+tipo = "inteiro" | "real" | "caractere" | "logico";
+
+declaracao = identificador, {",", identificador}, ":", tipo;
+
+identificador = ("_" | letra), {letra | digito | "_"};
+
+digito = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9";
