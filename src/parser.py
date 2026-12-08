@@ -311,12 +311,3 @@ class Parser:
             f"Expressão inválida na linha {token.line}, "
             f"coluna {token.column}: '{token.lexeme}'"
         )
-    
-    def parse_additive(self):
-        left = self.parse_multiplicative()
-
-        while operator := self.match(TokenType.PLUS, TokenType.MINUS):
-            right = self.parse_multiplicative()
-            left = BinaryExpression(left, operator.lexeme, right, operator.line)
-
-        return left          
