@@ -39,33 +39,33 @@ class CodeGenerator:  #converte declarações e comandos portugol em python
             lines = [f"{prefix}while {self._expression(statement.condition)}:  # Repetição enquanto."]  #abre o while
             lines.extend(self._body(statement.body, level + 1))  #emite o corpo do while com indentação
             return lines  #retorna as linhas do while
-        raise TypeError(f"Comando não suportado: {type(statement).__name__}.")  # Falha claramente para nós desconhecidos.
+        raise TypeError(f"Comando não suportado: {type(statement).__name__}.")  #falha para nós desconhecidos
 
-    def _body(self, statements: list, level: int) -> list[str]:  # Emite um bloco que pode estar vazio.
-        if not statements:  # Verifica se o bloco não tem comandos.
-            return ["    " * level + "pass  # Bloco Portugol vazio."]  # Mantém a sintaxe Python válida.
-        lines = []  # Prepara o resultado do bloco.
-        for statement in statements:  # Percorre os comandos do bloco.
-            lines.extend(self._statement(statement, level))  # Emite cada comando no nível indicado.
-        return lines  # Entrega as linhas produzidas.
+    def _body(self, statements: list, level: int) -> list[str]:  #bloco que pode ser vazio, indentado e com comentários
+        if not statements:  #verifica se o bloco não tem comandos.
+            return ["    " * level + "pass  # Bloco Portugol vazio."]  #mantém a sintaxe python válida
+        lines = []  #prepara o resultado do bloco
+        for statement in statements:  #percorre os comandos do bloco
+            lines.extend(self._statement(statement, level))  #emite cada comando no nível indicado
+        return lines #entrega as linhas produzidas
 
-    def _expression(self, expression: object) -> str:  # Converte uma expressão da AST em expressão Python.
-        if isinstance(expression, ast.Literal):  # Converte constantes.
-            if expression.literal_type == "caractere":  # Trata strings com escape seguro.
-                return repr(expression.value)  # Usa a representação literal válida de Python.
-            if expression.literal_type == "logico":  # Trata booleanos.
-                return "True" if expression.value else "False"  # Emite o literal booleano Python.
-            return repr(expression.value)  # Emite literais numéricos.
-        if isinstance(expression, ast.Identifier):  # Converte referências a variáveis.
-            return expression.name  # Mantém o nome válido do identificador.
-        if isinstance(expression, ast.UnaryExpression):  # Converte operadores unários.
-            operator = self.OPERATORS.get(expression.operator, expression.operator)  # Traduz o operador quando necessário.
-            return f"({operator}{' ' if operator.isalpha() else ''}{self._expression(expression.operand)})"  # Agrupa a operação.
-        if isinstance(expression, ast.BinaryExpression):  # Converte operações binárias.
-            operator = self.OPERATORS.get(expression.operator, expression.operator)  # Traduz conectivos lógicos.
-            return f"({self._expression(expression.left)} {operator} {self._expression(expression.right)})"  # Preserva precedência com parênteses.
-        raise TypeError(f"Expressão não suportada: {type(expression).__name__}.")  # Falha claramente para nós desconhecidos.
+    def _expression(self, expression: object) -> str:  #converte uma expressão para python
+        if isinstance(expression, ast.Literal):  #converte constantes
+            if expression.literal_type == "caractere":  #trata strings
+                return repr(expression.value)  #representação literal válida de python
+            if expression.literal_type == "logico":  #trata booleanos
+                return "True" if expression.value else "False"  #emite o literal booleano python
+            return repr(expression.value)  #emite literais numéricos
+        if isinstance(expression, ast.Identifier):  #converte referências a variáveis
+            return expression.name  #mantém o nome válido do identificador
+        if isinstance(expression, ast.UnaryExpression):  #converte operadores unários
+            operator = self.OPERATORS.get(expression.operator, expression.operator)  #traduz o operador quando necessário
+            return f"({operator}{' ' if operator.isalpha() else ''}{self._expression(expression.operand)})"  #agrupa a operação
+        if isinstance(expression, ast.BinaryExpression):  #converte operações binárias
+            operator = self.OPERATORS.get(expression.operator, expression.operator)  #traduz conectivos lógicos
+            return f"({self._expression(expression.left)} {operator} {self._expression(expression.right)})"  #preserva precedência com parênteses.
+        raise TypeError(f"Expressão não suportada: {type(expression).__name__}.")  #falha claramente para nós desconhecidos
 
 
-def generate(program: ast.Program) -> str:  # Disponibiliza a função pública de geração.
-    return CodeGenerator().generate(program)  # Gera código usando uma instância nova.
+def generate(program: ast.Program) -> str:  #disponibiliza a função pública de geração
+    return CodeGenerator().generate(program)  #gera código usando uma instância nova
