@@ -4,7 +4,13 @@ import argparse
 from pathlib import Path
 import sys
 
-from .pipeline import CompilationError, transpile
+try:
+    from .pipeline import CompilationError, transpile
+except ImportError:
+    import sys
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from src.pipeline import CompilationError, transpile
 
 
 def main(argv=None):
